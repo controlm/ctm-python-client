@@ -9,28 +9,6 @@ from aapi.connectionprofile import ConnectionProfile
 
 
 @attrs.define
-class JobAwsDataSync(Job):
-
-    _type: str = attrs.field(init=False, default='Job:AWS DataSync', metadata={
-                             '_aapi_repr_': 'Type', '_type_aapi_': 'Job:AWS DataSync'})
-    object_name: str = attrs.field(metadata={'_aapi_name_': True})
-    connection_profile: str = attrs.field(kw_only=True, default=None, metadata={
-                                          '_aapi_repr_': 'ConnectionProfile'})
-    action: str = attrs.field(kw_only=True, default=None, metadata={
-                              '_aapi_repr_': 'Action'})
-    task_arn: str = attrs.field(kw_only=True, default=None, metadata={
-                                  '_aapi_repr_': 'Task ARN'})
-    output_logs: str = attrs.field(kw_only=True, default=None, metadata={
-                                   '_aapi_repr_': 'Output Logs'})
-    parameters: str = attrs.field(kw_only=True, default=None, metadata={
-                                  '_aapi_repr_': 'Parameters'})
-    status_polling_frequency: str = attrs.field(kw_only=True, default=None, metadata={
-                                                '_aapi_repr_': 'Status Polling Frequency'})
-    failure_tolerance: str = attrs.field(kw_only=True, default=None, metadata={
-                                         '_aapi_repr_': 'Failure Tolerance'})
-
-
-@attrs.define
 class JobIBMMQ(Job):
 
     _type: str = attrs.field(init=False, default='Job:IBM MQ', metadata={
@@ -66,6 +44,28 @@ class JobSAPIntegrationSuite(Job):
     object_name: str = attrs.field(metadata={'_aapi_name_': True})
     connection_profile: str = attrs.field(kw_only=True, default=None, metadata={
                                           '_aapi_repr_': 'ConnectionProfile'})
+    status_polling_frequency: str = attrs.field(kw_only=True, default=None, metadata={
+                                                '_aapi_repr_': 'Status Polling Frequency'})
+    failure_tolerance: str = attrs.field(kw_only=True, default=None, metadata={
+                                         '_aapi_repr_': 'Failure Tolerance'})
+
+
+@attrs.define
+class JobAwsDataSync(Job):
+
+    _type: str = attrs.field(init=False, default='Job:AWS DataSync', metadata={
+                             '_aapi_repr_': 'Type', '_type_aapi_': 'Job:AWS DataSync'})
+    object_name: str = attrs.field(metadata={'_aapi_name_': True})
+    connection_profile: str = attrs.field(kw_only=True, default=None, metadata={
+                                          '_aapi_repr_': 'ConnectionProfile'})
+    action: str = attrs.field(kw_only=True, default=None, metadata={
+                              '_aapi_repr_': 'Action'})
+    task_arn: str = attrs.field(kw_only=True, default=None, metadata={
+                                  '_aapi_repr_': 'Task ARN'})
+    output_logs: str = attrs.field(kw_only=True, default=None, metadata={
+                                   '_aapi_repr_': 'Output Logs'})
+    parameters: str = attrs.field(kw_only=True, default=None, metadata={
+                                  '_aapi_repr_': 'Parameters'})
     status_polling_frequency: str = attrs.field(kw_only=True, default=None, metadata={
                                                 '_aapi_repr_': 'Status Polling Frequency'})
     failure_tolerance: str = attrs.field(kw_only=True, default=None, metadata={
@@ -171,6 +171,28 @@ class JobSAPBuildProcessAutomation(Job):
 
 
 @attrs.define
+class JobGCPDeploymentManager(Job):
+
+    _type: str = attrs.field(init=False, default='Job:GCP Deployment Manager', metadata={
+                             '_aapi_repr_': 'Type', '_type_aapi_': 'Job:GCP Deployment Manager'})
+    object_name: str = attrs.field(metadata={'_aapi_name_': True})
+    connection_profile: str = attrs.field(kw_only=True, default=None, metadata={
+                                          '_aapi_repr_': 'ConnectionProfile'})
+    project_id: str = attrs.field(kw_only=True, default=None, metadata={
+                                  '_aapi_repr_': 'Project ID'})
+    action: str = attrs.field(kw_only=True, default=None, metadata={
+                              '_aapi_repr_': 'Action'})
+    deployment_name: str = attrs.field(kw_only=True, default=None, metadata={
+                                       '_aapi_repr_': 'Deployment Name'})
+    yaml_config_content: str = attrs.field(kw_only=True, default=None, metadata={
+                                           '_aapi_repr_': 'Yaml Config Content'})
+    status_polling_frequency: str = attrs.field(kw_only=True, default=None, metadata={
+                                                '_aapi_repr_': 'Status Polling Frequency'})
+    failure_tolerance: str = attrs.field(kw_only=True, default=None, metadata={
+                                         '_aapi_repr_': 'Failure Tolerance'})
+
+
+@attrs.define
 class JobAzureDevOps(Job):
 
     _type: str = attrs.field(init=False, default='Job:Azure DevOps', metadata={
@@ -201,21 +223,29 @@ class JobAzureDevOps(Job):
 
 
 @attrs.define
-class JobGCPDeploymentManager(Job):
+class JobSAPIBP(Job):
 
-    _type: str = attrs.field(init=False, default='Job:GCP Deployment Manager', metadata={
-                             '_aapi_repr_': 'Type', '_type_aapi_': 'Job:GCP Deployment Manager'})
+    _type: str = attrs.field(init=False, default='Job:SAP IBP', metadata={
+                             '_aapi_repr_': 'Type', '_type_aapi_': 'Job:SAP IBP'})
     object_name: str = attrs.field(metadata={'_aapi_name_': True})
     connection_profile: str = attrs.field(kw_only=True, default=None, metadata={
                                           '_aapi_repr_': 'ConnectionProfile'})
-    project_id: str = attrs.field(kw_only=True, default=None, metadata={
-                                  '_aapi_repr_': 'Project ID'})
+    job_template_type: str = attrs.field(kw_only=True, default=None, metadata={
+                                         '_aapi_repr_': 'JobTemplate Type'})
+    job_template: str = attrs.field(kw_only=True, default=None, metadata={
+                                    '_aapi_repr_': 'Job Template'})
+    job_user: str = attrs.field(kw_only=True, default=None, metadata={
+                                '_aapi_repr_': 'Job User'})
+    job_text_suffix: str = attrs.field(kw_only=True, default=None, metadata={
+                                       '_aapi_repr_': 'Job Text Suffix'})
     action: str = attrs.field(kw_only=True, default=None, metadata={
                               '_aapi_repr_': 'Action'})
-    deployment_name: str = attrs.field(kw_only=True, default=None, metadata={
-                                       '_aapi_repr_': 'Deployment Name'})
-    yaml_config_content: str = attrs.field(kw_only=True, default=None, metadata={
-                                           '_aapi_repr_': 'Yaml Config Content'})
+    restart_a_failed_application_job: str = attrs.field(kw_only=True, default=None, metadata={
+                                                        '_aapi_repr_': 'Restart a Failed Application Job'})
+    job_run_count: str = attrs.field(kw_only=True, default=None, metadata={
+                                     '_aapi_repr_': 'Job Run Count'})
+    ibpjobname: str = attrs.field(kw_only=True, default=None, metadata={
+                                           '_aapi_repr_': 'IBPJOBNAME'})
     status_polling_frequency: str = attrs.field(kw_only=True, default=None, metadata={
                                                 '_aapi_repr_': 'Status Polling Frequency'})
     failure_tolerance: str = attrs.field(kw_only=True, default=None, metadata={
@@ -261,36 +291,6 @@ class JobAwsRDS(Job):
 
 
 @attrs.define
-class JobSAPIBP(Job):
-
-    _type: str = attrs.field(init=False, default='Job:SAP IBP', metadata={
-                             '_aapi_repr_': 'Type', '_type_aapi_': 'Job:SAP IBP'})
-    object_name: str = attrs.field(metadata={'_aapi_name_': True})
-    connection_profile: str = attrs.field(kw_only=True, default=None, metadata={
-                                          '_aapi_repr_': 'ConnectionProfile'})
-    job_template_type: str = attrs.field(kw_only=True, default=None, metadata={
-                                         '_aapi_repr_': 'JobTemplate Type'})
-    job_template: str = attrs.field(kw_only=True, default=None, metadata={
-                                    '_aapi_repr_': 'Job Template'})
-    job_user: str = attrs.field(kw_only=True, default=None, metadata={
-                                '_aapi_repr_': 'Job User'})
-    job_text_suffix: str = attrs.field(kw_only=True, default=None, metadata={
-                                       '_aapi_repr_': 'Job Text Suffix'})
-    action: str = attrs.field(kw_only=True, default=None, metadata={
-                              '_aapi_repr_': 'Action'})
-    restart_a_failed_application_job: str = attrs.field(kw_only=True, default=None, metadata={
-                                                        '_aapi_repr_': 'Restart a Failed Application Job'})
-    job_run_count: str = attrs.field(kw_only=True, default=None, metadata={
-                                     '_aapi_repr_': 'Job Run Count'})
-    ibpjobname: str = attrs.field(kw_only=True, default=None, metadata={
-                                           '_aapi_repr_': 'IBPJOBNAME'})
-    status_polling_frequency: str = attrs.field(kw_only=True, default=None, metadata={
-                                                '_aapi_repr_': 'Status Polling Frequency'})
-    failure_tolerance: str = attrs.field(kw_only=True, default=None, metadata={
-                                         '_aapi_repr_': 'Failure Tolerance'})
-
-
-@attrs.define
 class JobAwsEC2(Job):
 
     _type: str = attrs.field(init=False, default='Job:AWS EC2', metadata={
@@ -333,6 +333,38 @@ class JobAwsEC2(Job):
 
 
 @attrs.define
+class JobRubrik(Job):
+
+    _type: str = attrs.field(init=False, default='Job:Rubrik', metadata={
+                             '_aapi_repr_': 'Type', '_type_aapi_': 'Job:Rubrik'})
+    object_name: str = attrs.field(metadata={'_aapi_name_': True})
+    connection_profile: str = attrs.field(kw_only=True, default=None, metadata={
+                                          '_aapi_repr_': 'ConnectionProfile'})
+    action: str = attrs.field(kw_only=True, default=None, metadata={
+                              '_aapi_repr_': 'Action'})
+    s_l_a_id: str = attrs.field(kw_only=True, default=None, metadata={
+                                '_aapi_repr_': 'SLA ID'})
+    vm_id: str = attrs.field(kw_only=True, default=None, metadata={
+                              '_aapi_repr_': 'VM ID'})
+    oracle_db_id: str = attrs.field(kw_only=True, default=None, metadata={
+                                     '_aapi_repr_': 'Oracle DB ID'})
+    n_a_s_id: str = attrs.field(kw_only=True, default=None, metadata={
+                                '_aapi_repr_': 'NAS ID'})
+    sql_db_id: str = attrs.field(kw_only=True, default=None, metadata={
+                                  '_aapi_repr_': 'SQL DB ID'})
+    delay_logs_retrieval: str = attrs.field(kw_only=True, default=None, metadata={
+                                            '_aapi_repr_': 'Delay Logs Retrieval'})
+    status_polling_frequency: str = attrs.field(kw_only=True, default=None, metadata={
+                                                '_aapi_repr_': 'Status Polling Frequency'})
+    year: str = attrs.field(kw_only=True, default=None, metadata={
+                               '_aapi_repr_': 'YEAR'})
+    month: str = attrs.field(kw_only=True, default=None, metadata={
+                                 '_aapi_repr_': 'MONTH'})
+    day: str = attrs.field(kw_only=True, default=None,
+                             metadata={'_aapi_repr_': 'DAY'})
+
+
+@attrs.define
 class JobAwsAutoScalingGroups(Job):
 
     _type: str = attrs.field(init=False, default='Job:AWS Auto Scaling Groups', metadata={
@@ -370,38 +402,6 @@ class JobAwsAutoScalingGroups(Job):
                                                   '_aapi_repr_': 'Verification Poll Interval'})
     get_instances_logs: str = attrs.field(kw_only=True, default=None, metadata={
                                           '_aapi_repr_': 'Get Instances logs'})
-
-
-@attrs.define
-class JobRubrik(Job):
-
-    _type: str = attrs.field(init=False, default='Job:Rubrik', metadata={
-                             '_aapi_repr_': 'Type', '_type_aapi_': 'Job:Rubrik'})
-    object_name: str = attrs.field(metadata={'_aapi_name_': True})
-    connection_profile: str = attrs.field(kw_only=True, default=None, metadata={
-                                          '_aapi_repr_': 'ConnectionProfile'})
-    action: str = attrs.field(kw_only=True, default=None, metadata={
-                              '_aapi_repr_': 'Action'})
-    s_l_a_id: str = attrs.field(kw_only=True, default=None, metadata={
-                                '_aapi_repr_': 'SLA ID'})
-    vm_id: str = attrs.field(kw_only=True, default=None, metadata={
-                              '_aapi_repr_': 'VM ID'})
-    oracle_db_id: str = attrs.field(kw_only=True, default=None, metadata={
-                                     '_aapi_repr_': 'Oracle DB ID'})
-    n_a_s_id: str = attrs.field(kw_only=True, default=None, metadata={
-                                '_aapi_repr_': 'NAS ID'})
-    sql_db_id: str = attrs.field(kw_only=True, default=None, metadata={
-                                  '_aapi_repr_': 'SQL DB ID'})
-    delay_logs_retrieval: str = attrs.field(kw_only=True, default=None, metadata={
-                                            '_aapi_repr_': 'Delay Logs Retrieval'})
-    status_polling_frequency: str = attrs.field(kw_only=True, default=None, metadata={
-                                                '_aapi_repr_': 'Status Polling Frequency'})
-    year: str = attrs.field(kw_only=True, default=None, metadata={
-                               '_aapi_repr_': 'YEAR'})
-    month: str = attrs.field(kw_only=True, default=None, metadata={
-                                 '_aapi_repr_': 'MONTH'})
-    day: str = attrs.field(kw_only=True, default=None,
-                             metadata={'_aapi_repr_': 'DAY'})
 
 
 @attrs.define
@@ -533,6 +533,40 @@ class JobGCPDataFusion(Job):
 
 
 @attrs.define
+class JobOracleIntegrationCloud(Job):
+
+    _type: str = attrs.field(init=False, default='Job:Oracle Integration Cloud', metadata={
+                             '_aapi_repr_': 'Type', '_type_aapi_': 'Job:Oracle Integration Cloud'})
+    object_name: str = attrs.field(metadata={'_aapi_name_': True})
+    connection_profile: str = attrs.field(kw_only=True, default=None, metadata={
+                                          '_aapi_repr_': 'ConnectionProfile'})
+    integration_type: str = attrs.field(kw_only=True, default=None, metadata={
+                                        '_aapi_repr_': 'Integration Type'})
+    integration_configuration: str = attrs.field(kw_only=True, default=None, metadata={
+                                                 '_aapi_repr_': 'Integration Configuration'})
+    sync_completion_method: str = attrs.field(kw_only=True, default=None, metadata={
+                                              '_aapi_repr_': 'Sync Completion Method'})
+    async_completion_method: str = attrs.field(kw_only=True, default=None, metadata={
+                                               '_aapi_repr_': 'Async Completion Method'})
+    endpoint_path: str = attrs.field(kw_only=True, default=None, metadata={
+                                     '_aapi_repr_': 'Endpoint Path'})
+    business_identifier_value: str = attrs.field(kw_only=True, default=None, metadata={
+                                                 '_aapi_repr_': 'Business Identifier Value'})
+    response_json_path: str = attrs.field(kw_only=True, default=None, metadata={
+                                          '_aapi_repr_': 'Response JSONPath'})
+    response_success_value: str = attrs.field(kw_only=True, default=None, metadata={
+                                              '_aapi_repr_': 'Response Success Value'})
+    response_failure_value: str = attrs.field(kw_only=True, default=None, metadata={
+                                              '_aapi_repr_': 'Response Failure Value'})
+    parameters: str = attrs.field(kw_only=True, default=None, metadata={
+                                  '_aapi_repr_': 'Parameters'})
+    status_polling_frequency: str = attrs.field(kw_only=True, default=None, metadata={
+                                                '_aapi_repr_': 'Status Polling Frequency'})
+    failure_tolerance: str = attrs.field(kw_only=True, default=None, metadata={
+                                         '_aapi_repr_': 'Failure Tolerance'})
+
+
+@attrs.define
 class JobDatadog(Job):
 
     _type: str = attrs.field(init=False, default='Job:Datadog', metadata={
@@ -604,7 +638,7 @@ class JobAzureVirtualMachineScaleSets(Job):
                               '_aapi_repr_': 'Action'})
     json_body: str = attrs.field(kw_only=True, default=None, metadata={
                                  '_aapi_repr_': 'JSON Body'})
-    instance_ids : str = attrs.field(kw_only = True,default = None,metadata = {'_aapi_repr_':'Instance IDs'})
+    instance_ids: str = attrs.field(kw_only=True, default=None, metadata={'_aapi_repr_': "Instance ID's"})
     verification_polling_interval: str=attrs.field(kw_only = True, default = None, metadata = {
                                                    '_aapi_repr_': 'Verification Polling Interval'})
     failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {
@@ -781,35 +815,6 @@ class JobAwsAppFlow(Job):
 
 
 @ attrs.define
-class JobAzureFunctions(Job):
-
-
-
-
-    _type : str = attrs.field(init = False, default = 'Job:Azure Functions', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:Azure Functions'})
-    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
-    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
-                                        '_aapi_repr_': 'ConnectionProfile'})
-    function_app: str=attrs.field(kw_only = True, default = None, metadata = {
-                                  '_aapi_repr_': 'Function App'})
-    azure_resource: str=attrs.field(kw_only = True, default = None, metadata = {
-                                    '_aapi_repr_': 'Azure Resource'})
-    azure_resource_scope: str=attrs.field(kw_only = True, default = None, metadata = {
-                                          '_aapi_repr_': 'Azure Resource Scope'})
-    function_name: str=attrs.field(kw_only = True, default = None, metadata = {
-                                   '_aapi_repr_': 'Function Name'})
-    optional_input_parameters: str=attrs.field(kw_only = True, default = None, metadata = {
-                                               '_aapi_repr_': 'Optional Input Parameters'})
-    function_type: str=attrs.field(kw_only = True, default = None, metadata = {
-                                   '_aapi_repr_': 'Function Type'})
-    verification_poll_intervall: str=attrs.field(kw_only = True, default = None, metadata = {
-                                                 '_aapi_repr_': 'Verification Poll Intervall'})
-    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {
-                                       '_aapi_repr_': 'Failure Tolerance'})
-    api_v_e_r_s_i_o_n: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'API-VERSION'})
-
-
-@ attrs.define
 class JobAzureBatchAccounts(Job):
 
 
@@ -848,6 +853,35 @@ class JobAzureBatchAccounts(Job):
     task_id_variable: str=attrs.field(kw_only = True, default = None, metadata = {
                                       '_aapi_repr_': 'Task ID variable'})
     content_type: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Content-Type'})
+
+
+@ attrs.define
+class JobAzureFunctions(Job):
+
+
+
+
+    _type : str = attrs.field(init = False, default = 'Job:Azure Functions', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:Azure Functions'})
+    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
+    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'ConnectionProfile'})
+    function_app: str=attrs.field(kw_only = True, default = None, metadata = {
+                                  '_aapi_repr_': 'Function App'})
+    azure_resource: str=attrs.field(kw_only = True, default = None, metadata = {
+                                    '_aapi_repr_': 'Azure Resource'})
+    azure_resource_scope: str=attrs.field(kw_only = True, default = None, metadata = {
+                                          '_aapi_repr_': 'Azure Resource Scope'})
+    function_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                                   '_aapi_repr_': 'Function Name'})
+    optional_input_parameters: str=attrs.field(kw_only = True, default = None, metadata = {
+                                               '_aapi_repr_': 'Optional Input Parameters'})
+    function_type: str=attrs.field(kw_only = True, default = None, metadata = {
+                                   '_aapi_repr_': 'Function Type'})
+    verification_poll_intervall: str=attrs.field(kw_only = True, default = None, metadata = {
+                                                 '_aapi_repr_': 'Verification Poll Intervall'})
+    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {
+                                       '_aapi_repr_': 'Failure Tolerance'})
+    api_v_e_r_s_i_o_n: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'API-VERSION'})
 
 
 @ attrs.define
@@ -930,6 +964,33 @@ class JobTableau(Job):
 
 
 @ attrs.define
+class JobGCPDataplex(Job):
+
+
+
+
+    _type : str = attrs.field(init = False, default = 'Job:GCP Dataplex', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:GCP Dataplex'})
+    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
+    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'ConnectionProfile'})
+    project_id: str=attrs.field(kw_only = True, default = None, metadata = {
+                                '_aapi_repr_': 'Project ID'})
+    location: str=attrs.field(kw_only = True, default = None, metadata = {
+                              '_aapi_repr_': 'Location'})
+    action: str=attrs.field(kw_only = True, default = None, metadata = {
+                            '_aapi_repr_': 'Action'})
+    scan_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                               '_aapi_repr_': 'Scan Name'})
+    lake_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                               '_aapi_repr_': 'Lake Name'})
+    task_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                               '_aapi_repr_': 'Task Name'})
+    status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
+                                              '_aapi_repr_': 'Status Polling Frequency'})
+    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
+
+
+@ attrs.define
 class JobGCPComposer(Job):
 
 
@@ -973,33 +1034,6 @@ class JobGCPComposer(Job):
                                '_aapi_repr_': 'XCom Key'})
     get_tasks_output: str=attrs.field(kw_only = True, default = None, metadata = {
                                       '_aapi_repr_': 'Get Tasks Output'})
-    status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
-                                              '_aapi_repr_': 'Status Polling Frequency'})
-    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
-
-
-@ attrs.define
-class JobGCPDataplex(Job):
-
-
-
-
-    _type : str = attrs.field(init = False, default = 'Job:GCP Dataplex', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:GCP Dataplex'})
-    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
-    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
-                                        '_aapi_repr_': 'ConnectionProfile'})
-    project_id: str=attrs.field(kw_only = True, default = None, metadata = {
-                                '_aapi_repr_': 'Project ID'})
-    location: str=attrs.field(kw_only = True, default = None, metadata = {
-                              '_aapi_repr_': 'Location'})
-    action: str=attrs.field(kw_only = True, default = None, metadata = {
-                            '_aapi_repr_': 'Action'})
-    scan_name: str=attrs.field(kw_only = True, default = None, metadata = {
-                               '_aapi_repr_': 'Scan Name'})
-    lake_name: str=attrs.field(kw_only = True, default = None, metadata = {
-                               '_aapi_repr_': 'Lake Name'})
-    task_name: str=attrs.field(kw_only = True, default = None, metadata = {
-                               '_aapi_repr_': 'Task Name'})
     status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
                                               '_aapi_repr_': 'Status Polling Frequency'})
     failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
@@ -1481,6 +1515,35 @@ class JobAzureSynapse(Job):
 
 
 @ attrs.define
+class JobAmazonSES(Job):
+
+
+
+
+    _type : str = attrs.field(init = False, default = 'Job:Amazon SES', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:Amazon SES'})
+    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
+    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'ConnectionProfile'})
+    action: str=attrs.field(kw_only = True, default = None, metadata = {
+                            '_aapi_repr_': 'Action'})
+    email_type: str=attrs.field(kw_only = True, default = None, metadata = {
+                                '_aapi_repr_': 'Email Type'})
+    from_email_address: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'From Email Address'})
+    destination: str=attrs.field(kw_only = True, default = None, metadata = {
+                                 '_aapi_repr_': 'Destination'})
+    content: str=attrs.field(kw_only = True, default = None, metadata = {
+                             '_aapi_repr_': 'Content'})
+    template_content: str=attrs.field(kw_only = True, default = None, metadata = {
+                                      '_aapi_repr_': 'Template Content'})
+    configuration_set: str=attrs.field(kw_only = True, default = None, metadata = {
+                                       '_aapi_repr_': 'Configuration Set'})
+    bulk_request_body: str=attrs.field(kw_only = True, default = None, metadata = {
+                                       '_aapi_repr_': 'Bulk Request Body'})
+    polling: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Polling'})
+
+
+@ attrs.define
 class JobCommunicationSuite(Job):
 
 
@@ -1669,29 +1732,6 @@ class JobSAPDatasphere(Job):
 
 
 @ attrs.define
-class JobBoomiAtomsphere(Job):
-
-
-
-
-    _type : str = attrs.field(init = False, default = 'Job:Boomi Atomsphere', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:Boomi Atomsphere'})
-    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
-    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
-                                        '_aapi_repr_': 'ConnectionProfile'})
-    process_name: str=attrs.field(kw_only = True, default = None, metadata = {
-                                  '_aapi_repr_': 'Process Name'})
-    atom_name: str=attrs.field(kw_only = True, default = None, metadata = {
-                               '_aapi_repr_': 'Atom Name'})
-    polling_interval_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
-                                                '_aapi_repr_': 'Polling Interval Frequency'})
-    tolerance: str=attrs.field(kw_only = True, default = None, metadata = {
-                               '_aapi_repr_': 'Tolerance'})
-    use_advanced_json_format: str=attrs.field(kw_only = True, default = None, metadata = {
-                                              '_aapi_repr_': 'Use Advanced JSON Format'})
-    json_format: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'JSON Format'})
-
-
-@ attrs.define
 class JobOracleJDEdwardsEnterpriseOne(Job):
 
 
@@ -1746,6 +1786,29 @@ class JobOracleJDEdwardsEnterpriseOne(Job):
     status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
                                               '_aapi_repr_': 'Status Polling Frequency'})
     tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Tolerance'})
+
+
+@ attrs.define
+class JobBoomiAtomsphere(Job):
+
+
+
+
+    _type : str = attrs.field(init = False, default = 'Job:Boomi Atomsphere', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:Boomi Atomsphere'})
+    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
+    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'ConnectionProfile'})
+    process_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                                  '_aapi_repr_': 'Process Name'})
+    atom_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                               '_aapi_repr_': 'Atom Name'})
+    polling_interval_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
+                                                '_aapi_repr_': 'Polling Interval Frequency'})
+    tolerance: str=attrs.field(kw_only = True, default = None, metadata = {
+                               '_aapi_repr_': 'Tolerance'})
+    use_advanced_json_format: str=attrs.field(kw_only = True, default = None, metadata = {
+                                              '_aapi_repr_': 'Use Advanced JSON Format'})
+    json_format: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'JSON Format'})
 
 
 @ attrs.define
@@ -2017,7 +2080,13 @@ class JobRabbitMQ(Job):
                                       '_aapi_repr_': 'Message Encoding'})
     properties: str=attrs.field(kw_only = True, default = None, metadata = {
                                 '_aapi_repr_': 'Properties'})
-    queue: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Queue'})
+    queue: str=attrs.field(kw_only = True, default = None,
+                           metadata = {'_aapi_repr_': 'Queue'})
+    encoding: str=attrs.field(kw_only = True, default = None, metadata = {
+                              '_aapi_repr_': 'Encoding'})
+    max_message_length: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'Max Message Length'})
+    status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Status Polling Frequency'})
 
 
 @ attrs.define
@@ -2483,21 +2552,6 @@ class JobIBMDataStageLinux(Job):
 
 
 @ attrs.define
-class JobApacheKafkaViaConfluent(Job):
-
-
-
-
-    _type : str = attrs.field(init = False, default = 'Job:Apache Kafka via Confluent', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:Apache Kafka via Confluent'})
-    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
-    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
-                                        '_aapi_repr_': 'ConnectionProfile'})
-    topic_name: str=attrs.field(kw_only = True, default = None, metadata = {
-                                '_aapi_repr_': 'Topic Name'})
-    parameters: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Parameters'})
-
-
-@ attrs.define
 class JobSnowflakeCortexAI(Job):
 
 
@@ -2530,6 +2584,21 @@ class JobSnowflakeCortexAI(Job):
     m_c_p_server_tool_arguments: str=attrs.field(kw_only = True, default = None, metadata = {
                                                  '_aapi_repr_': 'MCP Server Tool Arguments'})
     timeout: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Timeout'})
+
+
+@ attrs.define
+class JobApacheKafkaViaConfluent(Job):
+
+
+
+
+    _type : str = attrs.field(init = False, default = 'Job:Apache Kafka via Confluent', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:Apache Kafka via Confluent'})
+    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
+    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'ConnectionProfile'})
+    topic_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                                '_aapi_repr_': 'Topic Name'})
+    parameters: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Parameters'})
 
 
 @ attrs.define
@@ -2935,6 +3004,33 @@ class JobCircleCI(Job):
 
 
 @ attrs.define
+class JobAzureAppServicesWebJobs(Job):
+
+
+
+
+    _type : str = attrs.field(init = False, default = 'Job:Azure App Services WebJobs', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:Azure App Services WebJobs'})
+    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
+    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'ConnectionProfile'})
+    action: str=attrs.field(kw_only = True, default = None, metadata = {
+                            '_aapi_repr_': 'Action'})
+    resource_group_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                                         '_aapi_repr_': 'Resource Group Name'})
+    web_app_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                                  '_aapi_repr_': 'Web App Name'})
+    web_job_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                                  '_aapi_repr_': 'Web Job Name'})
+    slot: str=attrs.field(kw_only = True, default = None,
+                          metadata = {'_aapi_repr_': 'Slot'})
+    show_output: str=attrs.field(kw_only = True, default = None, metadata = {
+                                 '_aapi_repr_': 'Show Output'})
+    status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
+                                              '_aapi_repr_': 'Status Polling Frequency'})
+    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
+
+
+@ attrs.define
 class JobOracleFusionCloudESS(Job):
 
 
@@ -3044,33 +3140,6 @@ class JobAstronomer(Job):
 
 
 @ attrs.define
-class JobOracleUtilitiesCCS(Job):
-
-
-
-
-    _type : str = attrs.field(init = False, default = 'Job:Oracle Utilities CCS', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:Oracle Utilities CCS'})
-    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
-    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
-                                        '_aapi_repr_': 'ConnectionProfile'})
-    batch_control: str=attrs.field(kw_only = True, default = None, metadata = {
-                                   '_aapi_repr_': 'Batch Control'})
-    user: str=attrs.field(kw_only = True, default = None,
-                          metadata = {'_aapi_repr_': 'User'})
-    language: str=attrs.field(kw_only = True, default = None, metadata = {
-                              '_aapi_repr_': 'Language'})
-    thread_count: str=attrs.field(kw_only = True, default = None, metadata = {
-                                  '_aapi_repr_': 'Thread Count'})
-    process_data: str=attrs.field(kw_only = True, default = None, metadata = {
-                                  '_aapi_repr_': 'Process Data'})
-    parameters: str=attrs.field(kw_only = True, default = None, metadata = {
-                                '_aapi_repr_': 'Parameters'})
-    status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
-                                              '_aapi_repr_': 'Status Polling Frequency'})
-    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
-
-
-@ attrs.define
 class JobGCPAgentPlatform(Job):
 
 
@@ -3121,6 +3190,33 @@ class JobGCPAgentPlatform(Job):
     streamed_queries_: str=attrs.field(kw_only = True, default = None, metadata = {
                                        '_aapi_repr_': 'Streamed Queries '})
     status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Status Polling Frequency'})
+
+
+@ attrs.define
+class JobOracleUtilitiesCCS(Job):
+
+
+
+
+    _type : str = attrs.field(init = False, default = 'Job:Oracle Utilities CCS', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:Oracle Utilities CCS'})
+    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
+    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'ConnectionProfile'})
+    batch_control: str=attrs.field(kw_only = True, default = None, metadata = {
+                                   '_aapi_repr_': 'Batch Control'})
+    user: str=attrs.field(kw_only = True, default = None,
+                          metadata = {'_aapi_repr_': 'User'})
+    language: str=attrs.field(kw_only = True, default = None, metadata = {
+                              '_aapi_repr_': 'Language'})
+    thread_count: str=attrs.field(kw_only = True, default = None, metadata = {
+                                  '_aapi_repr_': 'Thread Count'})
+    process_data: str=attrs.field(kw_only = True, default = None, metadata = {
+                                  '_aapi_repr_': 'Process Data'})
+    parameters: str=attrs.field(kw_only = True, default = None, metadata = {
+                                '_aapi_repr_': 'Parameters'})
+    status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
+                                              '_aapi_repr_': 'Status Polling Frequency'})
+    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
 
 
 @ attrs.define
@@ -3295,41 +3391,6 @@ class JobAlteryxTrifacta(Job):
 
 
 @ attrs.define
-class JobIBMDataStageWindows(Job):
-
-
-
-
-    _type : str = attrs.field(init = False, default = 'Job:IBM DataStage Windows', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:IBM DataStage Windows'})
-    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
-    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
-                                        '_aapi_repr_': 'ConnectionProfile'})
-    project: str=attrs.field(kw_only = True, default = None, metadata = {
-                             '_aapi_repr_': 'Project'})
-    datastage_job: str=attrs.field(kw_only = True, default = None, metadata = {
-                                   '_aapi_repr_': 'Datastage Job'})
-    job_invocation_id__optional: str=attrs.field(kw_only = True, default = None, metadata = {
-                                                 '_aapi_repr_': 'Job Invocation ID (Optional)'})
-    parameters_type: str=attrs.field(kw_only = True, default = None, metadata = {
-                                     '_aapi_repr_': 'Parameters Type'})
-    parameters: str=attrs.field(kw_only = True, default = None, metadata = {
-                                '_aapi_repr_': 'Parameters'})
-    parameter_file: str=attrs.field(kw_only = True, default = None, metadata = {
-                                    '_aapi_repr_': 'Parameter File'})
-    stop_stages_after_number_of_rows: str=attrs.field(kw_only = True, default = None, metadata = {
-                                                      '_aapi_repr_': 'Stop Stages After Number Of Rows'})
-    abort_job_after_number_of_warnings: str=attrs.field(kw_only = True, default = None, metadata = {
-                                                        '_aapi_repr_': 'Abort Job After Number Of Warnings'})
-    append_log_to_output: str=attrs.field(kw_only = True, default = None, metadata = {
-                                          '_aapi_repr_': 'Append Log To Output'})
-    run_in_restart_mode: str=attrs.field(kw_only = True, default = None, metadata = {
-                                         '_aapi_repr_': 'Run In Restart Mode'})
-    reset_job_before_run: str=attrs.field(kw_only = True, default = None, metadata = {
-                                          '_aapi_repr_': 'Reset Job Before Run'})
-    empty1: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Empty1'})
-
-
-@ attrs.define
 class JobSnowflakeIdP(Job):
 
 
@@ -3458,6 +3519,41 @@ class JobAwsSQS(Job):
 
 
 @ attrs.define
+class JobIBMDataStageWindows(Job):
+
+
+
+
+    _type : str = attrs.field(init = False, default = 'Job:IBM DataStage Windows', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:IBM DataStage Windows'})
+    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
+    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'ConnectionProfile'})
+    project: str=attrs.field(kw_only = True, default = None, metadata = {
+                             '_aapi_repr_': 'Project'})
+    datastage_job: str=attrs.field(kw_only = True, default = None, metadata = {
+                                   '_aapi_repr_': 'Datastage Job'})
+    job_invocation_id__optional: str=attrs.field(kw_only = True, default = None, metadata = {
+                                                 '_aapi_repr_': 'Job Invocation ID (Optional)'})
+    parameters_type: str=attrs.field(kw_only = True, default = None, metadata = {
+                                     '_aapi_repr_': 'Parameters Type'})
+    parameters: str=attrs.field(kw_only = True, default = None, metadata = {
+                                '_aapi_repr_': 'Parameters'})
+    parameter_file: str=attrs.field(kw_only = True, default = None, metadata = {
+                                    '_aapi_repr_': 'Parameter File'})
+    stop_stages_after_number_of_rows: str=attrs.field(kw_only = True, default = None, metadata = {
+                                                      '_aapi_repr_': 'Stop Stages After Number Of Rows'})
+    abort_job_after_number_of_warnings: str=attrs.field(kw_only = True, default = None, metadata = {
+                                                        '_aapi_repr_': 'Abort Job After Number Of Warnings'})
+    append_log_to_output: str=attrs.field(kw_only = True, default = None, metadata = {
+                                          '_aapi_repr_': 'Append Log To Output'})
+    run_in_restart_mode: str=attrs.field(kw_only = True, default = None, metadata = {
+                                         '_aapi_repr_': 'Run In Restart Mode'})
+    reset_job_before_run: str=attrs.field(kw_only = True, default = None, metadata = {
+                                          '_aapi_repr_': 'Reset Job Before Run'})
+    empty1: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Empty1'})
+
+
+@ attrs.define
 class JobGCPDataprep(Job):
 
 
@@ -3541,29 +3637,6 @@ class JobDatabricks(Job):
 
 
 @ attrs.define
-class JobDBT(Job):
-
-
-
-
-    _type : str = attrs.field(init = False, default = 'Job:DBT', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:DBT'})
-    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
-    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
-                                        '_aapi_repr_': 'ConnectionProfile'})
-    dbt_job_id: str=attrs.field(kw_only = True, default = None, metadata = {
-                                  '_aapi_repr_': 'DBT Job Id'})
-    run_comment: str=attrs.field(kw_only = True, default = None, metadata = {
-                                 '_aapi_repr_': 'Run Comment'})
-    override_job_commands: str=attrs.field(kw_only = True, default = None, metadata = {
-                                           '_aapi_repr_': 'Override Job Commands'})
-    define_commands: str=attrs.field(kw_only = True, default = None, metadata = {
-                                     '_aapi_repr_': 'Define Commands'})
-    status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
-                                              '_aapi_repr_': 'Status Polling Frequency'})
-    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
-
-
-@ attrs.define
 class JobAwsAthena(Job):
 
 
@@ -3613,25 +3686,23 @@ class JobAwsAthena(Job):
 
 
 @ attrs.define
-class JobFivetran(Job):
+class JobDBT(Job):
 
 
 
 
-    _type : str = attrs.field(init = False, default = 'Job:Fivetran', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:Fivetran'})
+    _type : str = attrs.field(init = False, default = 'Job:DBT', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:DBT'})
     object_name: str=attrs.field(metadata = {'_aapi_name_': True})
     connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
                                         '_aapi_repr_': 'ConnectionProfile'})
-    job_type: str=attrs.field(kw_only = True, default = None, metadata = {
-                              '_aapi_repr_': 'Job Type'})
-    connection_id: str=attrs.field(kw_only = True, default = None, metadata = {
-                                   '_aapi_repr_': 'Connection ID'})
-    connection_name: str=attrs.field(kw_only = True, default = None, metadata = {
-                                     '_aapi_repr_': 'Connection Name'})
-    force_incremental_sync: str=attrs.field(kw_only = True, default = None, metadata = {
-                                            '_aapi_repr_': 'Force Incremental Sync'})
-    transformation_id: str=attrs.field(kw_only = True, default = None, metadata = {
-                                       '_aapi_repr_': 'Transformation ID'})
+    dbt_job_id: str=attrs.field(kw_only = True, default = None, metadata = {
+                                  '_aapi_repr_': 'DBT Job Id'})
+    run_comment: str=attrs.field(kw_only = True, default = None, metadata = {
+                                 '_aapi_repr_': 'Run Comment'})
+    override_job_commands: str=attrs.field(kw_only = True, default = None, metadata = {
+                                           '_aapi_repr_': 'Override Job Commands'})
+    define_commands: str=attrs.field(kw_only = True, default = None, metadata = {
+                                     '_aapi_repr_': 'Define Commands'})
     status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
                                               '_aapi_repr_': 'Status Polling Frequency'})
     failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
@@ -3657,6 +3728,31 @@ class JobAzureServiceBus(Job):
     use_inline_payload: str=attrs.field(kw_only = True, default = None, metadata = {
                                         '_aapi_repr_': 'Use Inline Payload'})
     message_payload: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Message Payload'})
+
+
+@ attrs.define
+class JobFivetran(Job):
+
+
+
+
+    _type : str = attrs.field(init = False, default = 'Job:Fivetran', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:Fivetran'})
+    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
+    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'ConnectionProfile'})
+    job_type: str=attrs.field(kw_only = True, default = None, metadata = {
+                              '_aapi_repr_': 'Job Type'})
+    connection_id: str=attrs.field(kw_only = True, default = None, metadata = {
+                                   '_aapi_repr_': 'Connection ID'})
+    connection_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                                     '_aapi_repr_': 'Connection Name'})
+    force_incremental_sync: str=attrs.field(kw_only = True, default = None, metadata = {
+                                            '_aapi_repr_': 'Force Incremental Sync'})
+    transformation_id: str=attrs.field(kw_only = True, default = None, metadata = {
+                                       '_aapi_repr_': 'Transformation ID'})
+    status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
+                                              '_aapi_repr_': 'Status Polling Frequency'})
+    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
 
 
 @ attrs.define
@@ -4035,6 +4131,31 @@ class JobAzureResourceManager(Job):
 
 
 @ attrs.define
+class JobAwsStepFunctions(Job):
+
+
+
+
+    _type : str = attrs.field(init = False, default = 'Job:AWS Step Functions', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:AWS Step Functions'})
+    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
+    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'ConnectionProfile'})
+    execution_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                                    '_aapi_repr_': 'Execution Name'})
+    state_machine_arn: str=attrs.field(kw_only = True, default = None, metadata = {
+                                         '_aapi_repr_': 'State Machine ARN'})
+    parameters: str=attrs.field(kw_only = True, default = None, metadata = {
+                                '_aapi_repr_': 'Parameters'})
+    show_execution_logs: str=attrs.field(kw_only = True, default = None, metadata = {
+                                         '_aapi_repr_': 'Show Execution Logs'})
+    express_state_machine_execution: str=attrs.field(kw_only = True, default = None, metadata = {
+                                                     '_aapi_repr_': 'Express State Machine Execution'})
+    status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
+                                              '_aapi_repr_': 'Status Polling Frequency'})
+    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
+
+
+@ attrs.define
 class JobInformaticaCS(Job):
 
 
@@ -4072,31 +4193,6 @@ class JobInformaticaCS(Job):
 
 
 @ attrs.define
-class JobAwsStepFunctions(Job):
-
-
-
-
-    _type : str = attrs.field(init = False, default = 'Job:AWS Step Functions', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:AWS Step Functions'})
-    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
-    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
-                                        '_aapi_repr_': 'ConnectionProfile'})
-    execution_name: str=attrs.field(kw_only = True, default = None, metadata = {
-                                    '_aapi_repr_': 'Execution Name'})
-    state_machine_arn: str=attrs.field(kw_only = True, default = None, metadata = {
-                                         '_aapi_repr_': 'State Machine ARN'})
-    parameters: str=attrs.field(kw_only = True, default = None, metadata = {
-                                '_aapi_repr_': 'Parameters'})
-    show_execution_logs: str=attrs.field(kw_only = True, default = None, metadata = {
-                                         '_aapi_repr_': 'Show Execution Logs'})
-    express_state_machine_execution: str=attrs.field(kw_only = True, default = None, metadata = {
-                                                     '_aapi_repr_': 'Express State Machine Execution'})
-    status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
-                                              '_aapi_repr_': 'Status Polling Frequency'})
-    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
-
-
-@ attrs.define
 class JobTerraform(Job):
 
 
@@ -4121,6 +4217,7 @@ class JobTerraform(Job):
     status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
                                               '_aapi_repr_': 'Status Polling Frequency'})
     failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
+
 
 
 @ attrs.define
@@ -4303,33 +4400,6 @@ class JobOCIVM(Job):
 
 
 @ attrs.define
-class JobAwsDataPipeline(Job):
-
-
-
-
-    _type : str = attrs.field(init = False, default = 'Job:AWS Data Pipeline', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:AWS Data Pipeline'})
-    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
-    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
-                                        '_aapi_repr_': 'ConnectionProfile'})
-    action: str=attrs.field(kw_only = True, default = None, metadata = {
-                            '_aapi_repr_': 'Action'})
-    pipeline_id: str=attrs.field(kw_only = True, default = None, metadata = {
-                                 '_aapi_repr_': 'Pipeline ID'})
-    pipeline_name: str=attrs.field(kw_only = True, default = None, metadata = {
-                                   '_aapi_repr_': 'Pipeline Name'})
-    pipeline_unique_id: str=attrs.field(kw_only = True, default = None, metadata = {
-                                        '_aapi_repr_': 'Pipeline Unique ID'})
-    parameters: str=attrs.field(kw_only = True, default = None, metadata = {
-                                '_aapi_repr_': 'Parameters'})
-    trigger_created_pipeline: str=attrs.field(kw_only = True, default = None, metadata = {
-                                              '_aapi_repr_': 'Trigger Created Pipeline'})
-    status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
-                                              '_aapi_repr_': 'Status Polling Frequency'})
-    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
-
-
-@ attrs.define
 class JobOCIDataIntegration(Job):
 
 
@@ -4351,6 +4421,33 @@ class JobOCIDataIntegration(Job):
                                    '_aapi_repr_': 'Task Run Name'})
     task_run_input_parameters: str=attrs.field(kw_only = True, default = None, metadata = {
                                                '_aapi_repr_': 'Task Run Input Parameters'})
+    status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
+                                              '_aapi_repr_': 'Status Polling Frequency'})
+    failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
+
+
+@ attrs.define
+class JobAwsDataPipeline(Job):
+
+
+
+
+    _type : str = attrs.field(init = False, default = 'Job:AWS Data Pipeline', metadata = {'_aapi_repr_': 'Type','_type_aapi_' : 'Job:AWS Data Pipeline'})
+    object_name: str=attrs.field(metadata = {'_aapi_name_': True})
+    connection_profile: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'ConnectionProfile'})
+    action: str=attrs.field(kw_only = True, default = None, metadata = {
+                            '_aapi_repr_': 'Action'})
+    pipeline_id: str=attrs.field(kw_only = True, default = None, metadata = {
+                                 '_aapi_repr_': 'Pipeline ID'})
+    pipeline_name: str=attrs.field(kw_only = True, default = None, metadata = {
+                                   '_aapi_repr_': 'Pipeline Name'})
+    pipeline_unique_id: str=attrs.field(kw_only = True, default = None, metadata = {
+                                        '_aapi_repr_': 'Pipeline Unique ID'})
+    parameters: str=attrs.field(kw_only = True, default = None, metadata = {
+                                '_aapi_repr_': 'Parameters'})
+    trigger_created_pipeline: str=attrs.field(kw_only = True, default = None, metadata = {
+                                              '_aapi_repr_': 'Trigger Created Pipeline'})
     status_polling_frequency: str=attrs.field(kw_only = True, default = None, metadata = {
                                               '_aapi_repr_': 'Status Polling Frequency'})
     failure_tolerance: str=attrs.field(kw_only = True, default = None, metadata = {'_aapi_repr_': 'Failure Tolerance'})
