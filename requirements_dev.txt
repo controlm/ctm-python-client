@@ -11,3 +11,4 @@ myst-parser
 furo
 python-dateutil
 tox
+cryptography

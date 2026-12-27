@@ -354,13 +354,7 @@ class Workflow(BaseWorkflow):
 
         self.environment = environment
 
-        self.aapiclient: AbstractAAPIClient = None
-        if self.environment.mode == EnvironmentMode.SAAS:
-            self.aapiclient = SaasAAPIClient(
-                environment.endpoint, environment.credentials)
-        else:
-            self.aapiclient = OnPremAAPIClient(
-                environment.endpoint, environment.credentials)
+        self.aapiclient: AbstractAAPIClient = environment.create_aapi_client()
 
         if not skip_initial_authentication:
             self.authenticate()
@@ -481,11 +475,7 @@ class Workflow(BaseWorkflow):
         """
         try:
             # Select the appropriate AAPI client
-            client = (
-                SaasAAPIClient(environment.endpoint, environment.credentials)
-                if environment.mode == EnvironmentMode.SAAS
-                else OnPremAAPIClient(environment.endpoint, environment.credentials)
-            )
+            client = environment.create_aapi_client()
 
             client.authenticate()
 
