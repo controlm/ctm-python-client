@@ -8,5 +8,6 @@ Tutorials
    notebooks/hello
    notebooks/monitoring
    notebooks/authentication
+   notebooks/ssl_verification
    notebooks/ai
    notebooks/autogen

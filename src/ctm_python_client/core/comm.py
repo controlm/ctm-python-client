@@ -136,7 +136,8 @@ class SaasAAPIClient(AbstractAAPIClient):
 
         self.endpoint = endpoint
         self.credentials = credentials
-        self.verify_ssl, self.ssl_ca_cert = resolve_ssl_settings(verify_ssl, ssl_ca_cert)
+        self.verify_ssl, self.ssl_ca_cert = resolve_ssl_settings(
+            verify_ssl, ssl_ca_cert, default_verify_ssl=True)
 
         self.configuration = ctm_saas_client.Configuration()
         self.configuration.host = self.endpoint
@@ -190,7 +191,7 @@ class Environment:
                  verify_ssl: typing.Optional[bool] = None, ssl_ca_cert: typing.Optional[str] = None) -> None:
         """
         :param verify_ssl: Verify the server TLS certificate. Defaults to the CTM_VERIFY_SSL environment variable,
-            otherwise False.
+            otherwise True for SaaS and False for on-prem and workbench.
         :param ssl_ca_cert: Path to a CA bundle used for verification (e.g. a private enterprise CA).
             Defaults to the CTM_SSL_CA_CERT environment variable.
         """
@@ -200,7 +201,8 @@ class Environment:
 
         self._validate_input(username, password, api_key, credentials, mode)
 
-        self.verify_ssl, self.ssl_ca_cert = resolve_ssl_settings(verify_ssl, ssl_ca_cert)
+        self.verify_ssl, self.ssl_ca_cert = resolve_ssl_settings(
+            verify_ssl, ssl_ca_cert, default_verify_ssl=self.mode == EnvironmentMode.SAAS)
 
     def create_aapi_client(self) -> AbstractAAPIClient:
         client_class = SaasAAPIClient if self.mode == EnvironmentMode.SAAS else OnPremAAPIClient

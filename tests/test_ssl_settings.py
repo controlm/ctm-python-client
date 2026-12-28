@@ -29,15 +29,15 @@ def cert_reqs(client):
     return client.apiclient.rest_client.pool_manager.connection_pool_kw['cert_reqs']
 
 
-def test_verification_disabled_by_default():
-    assert Environment.create_saas('https://example.invalid/automation-api', api_key='key').verify_ssl is False
+def test_default_verification_per_mode():
+    assert Environment.create_saas('https://example.invalid/automation-api', api_key='key').verify_ssl is True
     assert Environment.create_onprem('host', username='u', password='p').verify_ssl is False
     assert Environment.create_workbench().verify_ssl is False
 
 
 def test_explicit_argument_overrides_default():
     assert Environment.create_onprem('host', username='u', password='p', verify_ssl=True).verify_ssl is True
-    assert Environment.create_saas('https://example.invalid', api_key='key', verify_ssl=True).verify_ssl is True
+    assert Environment.create_saas('https://example.invalid', api_key='key', verify_ssl=False).verify_ssl is False
 
 
 @pytest.mark.parametrize('value, expected', [('true', True), ('1', True), ('YES', True), ('false', False), ('0', False)])
@@ -76,16 +76,16 @@ def test_settings_reach_connection_pool():
     assert cert_reqs(client) == ssl.CERT_REQUIRED
     assert client.apiclient.rest_client.pool_manager.connection_pool_kw['ca_certs'] == 'corp-ca.pem'
 
-    client = Environment.create_saas('https://example.invalid', api_key='key', verify_ssl=True).create_aapi_client()
+    client = Environment.create_saas('https://example.invalid', api_key='key').create_aapi_client()
     assert isinstance(client, SaasAAPIClient)
     assert cert_reqs(client) == ssl.CERT_REQUIRED
 
     assert cert_reqs(Environment.create_onprem('host', username='u', password='p').create_aapi_client()) == ssl.CERT_NONE
-    assert cert_reqs(Environment.create_saas('https://example.invalid', api_key='key').create_aapi_client()) == ssl.CERT_NONE
+    assert cert_reqs(Environment.create_saas('https://example.invalid', api_key='key', verify_ssl=False).create_aapi_client()) == ssl.CERT_NONE
 
 
 def test_authenticate_keeps_verification():
-    client = SaasAAPIClient('https://example.invalid', SimpleCredentials('', 'key'), verify_ssl=True)
+    client = SaasAAPIClient('https://example.invalid', SimpleCredentials('', 'key'))
     client.authenticate()
     assert client.apiclient.configuration.verify_ssl is True
     assert cert_reqs(client) == ssl.CERT_REQUIRED
