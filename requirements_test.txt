@@ -5,3 +5,4 @@ coverage
 graphviz
 cattrs
 python-dateutil
+cryptography

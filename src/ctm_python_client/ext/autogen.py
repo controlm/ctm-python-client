@@ -1,10 +1,9 @@
 import jinja2
-import urllib3
 import typing
 import requests
 import attrs
 
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+from ctm_python_client.core.comm import resolve_ssl_settings
 
 __all__ = ['generate_ai_plugins_classes']
 
@@ -141,14 +140,14 @@ def create_ai_custom_definitions(ai_plugin: Plugin) -> typing.Tuple[AIPluginCust
     return (AIPluginCustomDefinition(**job), AIPluginCustomDefinition(**cp))
 
 
-def get_all_plugins_versions_from_url(url: str) -> typing.Dict[str, str]:
-    r = requests.get(url=url, verify=False)
+def get_all_plugins_versions_from_url(url: str, verify: typing.Union[bool, str] = False) -> typing.Dict[str, str]:
+    r = requests.get(url=url, verify=verify)
 
     return r.json()
 
 
-def parse_plugin(url):
-    r = requests.get(url, verify=False)
+def parse_plugin(url, verify: typing.Union[bool, str] = False):
+    r = requests.get(url, verify=verify)
     plugin = {}
 
     for k, v in r.json().items():
@@ -171,9 +170,13 @@ def parse_plugin(url):
     # return plugin
 
 
-def get_all_plugins(host: str, port: str = '8443', exlude_list=[]):
+def get_all_plugins(host: str, port: str = '8443', exlude_list=[],
+                    verify_ssl: typing.Optional[bool] = None, ssl_ca_cert: typing.Optional[str] = None):
+    verify_ssl, ssl_ca_cert = resolve_ssl_settings(verify_ssl, ssl_ca_cert)
+    verify = (ssl_ca_cert or True) if verify_ssl else False
+
     versions = get_all_plugins_versions_from_url(
-        f'https://{host}:{port}/automation-api/ai-repo/deployed_plugins.json')
+        f'https://{host}:{port}/automation-api/ai-repo/deployed_plugins.json', verify=verify)
 
     res = []
     for plugin, version in versions.items():
@@ -182,7 +185,7 @@ def get_all_plugins(host: str, port: str = '8443', exlude_list=[]):
 
         url = f'https://{host}:{port}/automation-api/ai-repo/{plugin}/v{version}/descriptorDictionary{plugin}.json'
 
-        res.append(parse_plugin(url))
+        res.append(parse_plugin(url, verify=verify))
 
     return res
 
@@ -194,8 +197,10 @@ def create_class_code(plugin_definitions):
     return (job_str, cp_str)
 
 
-def generate_ai_plugins_classes(host: str = 'localhost', port: str = '8443', output_file: str = 'generated.py'):
-    plugins = get_all_plugins(host=host, port=port, exlude_list=IF_PLUGINS)
+def generate_ai_plugins_classes(host: str = 'localhost', port: str = '8443', output_file: str = 'generated.py',
+                                verify_ssl: typing.Optional[bool] = None, ssl_ca_cert: typing.Optional[str] = None):
+    plugins = get_all_plugins(host=host, port=port, exlude_list=IF_PLUGINS,
+                              verify_ssl=verify_ssl, ssl_ca_cert=ssl_ca_cert)
     definitions = [create_ai_custom_definitions(plugin) for plugin in plugins]
     with open(output_file, 'w') as f:
         f.write(imports_str)
